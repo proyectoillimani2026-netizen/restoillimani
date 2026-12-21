@@ -12,6 +12,11 @@ function json(res, status, value) {
 }
 
 async function readBody(req) {
+  if (req.body !== undefined && req.body !== null) {
+    if (typeof req.body === "string") return JSON.parse(req.body || "{}");
+    if (Buffer.isBuffer(req.body)) return JSON.parse(req.body.toString("utf8") || "{}");
+    if (typeof req.body === "object") return req.body;
+  }
   const chunks = [];
   let size = 0;
   for await (const chunk of req) {
